@@ -41,6 +41,10 @@ vim.schedule(function()
   -- theme
   package.loaded["mellow"] = nil
   vim.g.mellow_transparent = true
+  vim.g.mellow_highlight_overrides = {
+    StatusLine = { bg = "NONE" },
+    StatusLineNC = { bg = "NONE" },
+  }
   require("mellow").colorscheme()
 
   -- plugin setup
