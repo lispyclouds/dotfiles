@@ -85,8 +85,8 @@ vim.api.nvim_create_autocmd("BufReadPre", {
 
       -- better completion nav
       local next, prev = "<C-j>", "<C-k>"
-      vim.keymap.set("i", next, [[pumvisible() ? "\<C-n>" : "\]] .. next .. [["]], { expr = true })
-      vim.keymap.set("i", prev, [[pumvisible() ? "\<C-p>" : "\]] .. prev .. [["]], { expr = true })
+      vim.keymap.set("i", next, [[pumvisible() ? "\<C-n>" : "\]] .. next .. [["]], { expr = true, buffer = buffer })
+      vim.keymap.set("i", prev, [[pumvisible() ? "\<C-p>" : "\]] .. prev .. [["]], { expr = true, buffer = buffer })
 
       require("impl").map({
         ["<leader>fb"] = {
@@ -96,10 +96,10 @@ vim.api.nvim_create_autocmd("BufReadPre", {
             buffer = buffer,
           },
         },
-        ["<leader>ca"] = buf.code_action,
-        ["<leader>h"] = buf.hover,
-        ["<leader>r"] = buf.rename,
-        ["gd"] = buf.definition,
+        ["<leader>ca"] = { action = buf.code_action, opts = { buffer = buffer } },
+        ["<leader>h"] = { action = buf.hover, opts = { buffer = buffer } },
+        ["<leader>r"] = { action = buf.rename, opts = { buffer = buffer } },
+        ["gd"] = { action = buf.definition, opts = { buffer = buffer } },
         ["<leader>ih"] = {
           action = function()
             if client:supports_method("textDocument/inlayHint") or client.server_capabilities.inlayHintProvider then
@@ -109,7 +109,7 @@ vim.api.nvim_create_autocmd("BufReadPre", {
               vim.notify("Inlay hints are unsupported by this LSP")
             end
           end,
-          opts = { desc = "Toggle [I]nlay [H]ints" },
+          opts = { desc = "Toggle [I]nlay [H]ints", buffer = buffer },
         },
       })
     end
