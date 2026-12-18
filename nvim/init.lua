@@ -73,7 +73,6 @@ vim.api.nvim_create_autocmd("FileType", {
     "regex",
     "yaml",
   },
-  once = true,
   callback = function()
     vim.treesitter.start()
   end,

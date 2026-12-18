@@ -1,6 +1,6 @@
 local undo_dir = vim.uv.os_homedir() .. "/.vim/undodir"
-if not vim.fn.isdirectory(undo_dir) then
-  vim.fn.mkdir(undo_dir, "", 0700)
+if vim.fn.isdirectory(undo_dir) == 0 then
+  vim.fn.mkdir(undo_dir, "p", tonumber("700", 8))
 end
 
 local opts = {
