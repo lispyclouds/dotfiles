@@ -6,7 +6,7 @@ Welcome to my dotfiles, this is my setup on MacOS/Fedora 39+, Neovim latest and 
 
 ### Setting up Neovim
 
-- Ensure Neovim 0.12+ is [installed](https://github.com/neovim/neovim/blob/master/INSTALL.md)
+- Ensure Neovim 0.13+ is [installed](https://github.com/neovim/neovim/blob/master/INSTALL.md)
 - Ensure recent versions of git and curl are installed
 - Copy the `nvim` dir in `~/.config/` or wherever `XDG_CONFIG_HOME` environment var is pointing to.
 - Make sure all the installs mentioned in [lsp.lua](/nvim/lua/lsp.lua) are performed too. Amend the list to your liking.

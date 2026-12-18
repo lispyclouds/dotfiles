@@ -57,7 +57,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   desc = "highlight yanked region temporarily",
   group = vim.api.nvim_create_augroup("lispyclouds-hl-yank", { clear = true }),
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op()
   end,
 })
 
