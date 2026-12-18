@@ -1,5 +1,5 @@
 vim.api.nvim_create_autocmd("BufReadPre", {
-  group = vim.api.nvim_create_augroup("lispyclouds-ts", { clear = true }),
+  group = vim.api.nvim_create_augroup("lispyclouds-ts-start", { clear = true }),
   desc = "Setup LSP",
   once = true,
   callback = function()
